@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIM | Security Operations Center</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div><div class="logo">FIM<span>.</span></div><div class="sub">File Integrity Monitoring System &middot; SHA-256</div></div>
+  <div class="pill" id="monPill"><i></i><span id="monText">Checking...</span></div>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card"><label>Total Monitored Files</label><b id="sTotal">0</b></div>
+    <div class="card ok"><label>Secure Files</label><b id="sSafe">0</b></div>
+    <div class="card warn"><label>Modified Files</label><b id="sMod">0</b></div>
+    <div class="card bad"><label>Deleted Files</label><b id="sDel">0</b></div>
+    <div class="card alert"><label>Security Alerts</label><b id="sAlert">0</b></div>
+  </section>
+
+  <section class="bar">
+    <button class="btn green" id="bStart">&#9654; Start Monitoring</button>
+    <button class="btn red" id="bStop">&#9632; Stop Monitoring</button>
+    <button class="btn orange" id="bScan">&#8635; Scan Now</button>
+    <button class="btn" id="bNew">+ New File</button>
+    <button class="btn" id="bBase">&#10003; Accept All Changes (New Baseline)</button>
+    <span class="folder" id="folder"></span>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h3>File Integrity Table</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>File Name</th><th>SHA-256 (current)</th><th>Status</th><th>Last Checked</th><th>Actions</th></tr></thead>
+        <tbody id="fileBody"></tbody>
+      </table></div>
+      <div class="empty" id="noFiles">No files yet. Click "+ New File" or copy a file into <code>monitored_files/</code>.</div>
+    </div>
+    <div class="panel">
+      <h3>SHA-256 Hash Details</h3>
+      <div id="details" class="details"><div class="empty">Click a file row to see its hashes.</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h3>Security Alerts <button class="link" id="bClear">Clear alerts</button></h3>
+      <div class="list" id="alertList"></div>
+    </div>
+    <div class="panel">
+      <h3>Recent Activity Log</h3>
+      <div class="list" id="eventList"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toasts"></div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mTitle">Edit file</h3>
+    <input id="mName" placeholder="file name e.g. notes.txt">
+    <textarea id="mContent" rows="9" placeholder="File content..."></textarea>
+    <div class="row"><button class="btn" id="mCancel">Cancel</button><button class="btn orange" id="mSave">Save</button></div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
