@@ -99,8 +99,8 @@ Displays the results of file monitoring and verification.
 
 This project was developed as part of an academic semester project.
 
-- **Software Development:** [Friend's Name]
-- **GitHub Repository Management and Documentation:** [Your Name]
+- **Software Development:** [Rabeya & Mahnoor]
+- **GitHub Repository Management and Documentation:** [Rabeya & Mahnoor]
 
 Special thanks to everyone who contributed to the completion of this project.
 
